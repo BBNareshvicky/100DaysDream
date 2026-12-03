@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdrawal Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: steelblue;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            outline: none;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            width: 100px;
+            padding: 10px;
+            background-color: green;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            margin: 0 auto; 
+        }
+
+        input[type="submit"]:hover {
+            background-color: darkgreen; /* Change color on hover */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Withdrawal Form</h2>
+    <form action="#" method="post" onsubmit="return validateForm()">
+        <input type="text" name="account_holder_name" placeholder="Account Holder Name" >
+        <input type="text" name="bank_account_number" placeholder="Bank Account Number">
+        <input type="text" name="ifsc_number" placeholder="IFSC Number" >
+        <input type="text" name="bank_name" placeholder="Bank Name" >
+        <input type="text" name="withdrawal_amount" placeholder="Withdrawal Amount" onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+        <input type="submit" value="Submit">
+    </form>
+</div>
+
+<script>
+    function validateForm() {
+        var inputs = document.getElementsByTagName('input');
+        for (var i = 0; i < inputs.length; i++) {
+            if (inputs[i].type === 'text' && inputs[i].value === '') {
+                alert('Please fill in all details.');
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function amount() {
+        var inputs = document.getElementsByTagName('input');
+        for (var i = 0; i < inputs.length; i++) {
+            if (inputs[i].type === 'text' && inputs[i].value === '') {
+                alert('Please fill in all details.');
+                return false;
+            }
+        }
+        return true;
+    }
+</script>
+
+</body>
+</html>

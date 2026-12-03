@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<style>
+    .withdraw_sec
+    {
+        display: flex;
+        justify-content: space-between;
+    }
+    .withdraw_sec a
+    {
+
+        text-decoration: none;
+    }
+    .withdraw_btn
+    {
+        padding: 5px 20px 5px 20px;
+        font-size: 14px;
+        background-color: #34425A;
+        color: #899DC1;
+        outline: none;
+        border: none;
+    }
+
+    .withdraw_btn:hover{
+        background-color: #2B384E;
+        color: white;
+    }
+</style>
+</head>
+<body>
+    
+   <input type="checkbox" id="menu-toggle">
+    <div class="sidebar">
+        <div class="side-header">
+            <h3>100<span> Days Dream</span></h3>
+        </div>
+        
+        <div class="side-content">
+            <div class="profile">
+                
+                <div class="profile-img bg-img" style="background-image: url(../images/man.png)"></div>
+                 <h4 class="profile_name"></h4>
+                <small>Actor</small>
+                
+            </div>
+
+            <div class="side-menu">
+                <ul>
+                    <li>
+                       <a href="/dashboard" class="active">
+                            <span class="las la-home"></span>
+                            <small>Dashboard</small>
+                        </a>
+                    </li>
+                    <li>
+                       <a href="/profile">
+                            <span class="las la-user-alt"></span>
+                            <small>Profile</small>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/report">
+                            <span class="las la-clipboard-list"></span>
+                            <small>Report</small>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/plans">
+                            <span class="las la-signal"></span>
+                            <small>Plans</small>
+                        </a>
+                    </li>
+                   
+                    <li>
+                        <a href="/ticket">
+                            <span  class="las la-ticket-alt"></span>
+                            <small>Raise ticket</small>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+            
+        </div>
+    </div>
+    
+    <div class="main-content">
+        
+        <header>
+            <div class="header-content">
+                <label for="menu-toggle">
+                    <span class="las la-bars"></span>
+                </label>
+                
+                <div class="header-menu">
+                   
+                    
+                    <div class="notify-icon">
+                        <span class="las la-envelope"></span>
+                        <span class="notify">4</span>
+                    </div>
+
+                    <div id="myModal" class="modal">
+                        <div class="modal-content">
+                            <span class="close">&times;</span>
+                            <h2>Messages</h2>      
+                            <div id="message-box">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="user">
+                        <div class="bg-img" style="background-image: url(../images/man.png)"></div>
+                        
+                        <span class="las la-power-off"></span>
+                        <a href="/register" class="Logout"><span>Logout</span></a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        
+        <main>
+            
+            <div class="page-header">
+                <h1>Dashboard</h1>
+                <small>Home / Dashboard</small>
+            </div>
+            
+            <div class="page-content">
+            
+                <div class="analytics">
+
+                    <div class="card">
+                        <div class="card-head">
+                            <h2 id="balance"><span id="earning">0</span>.00</h2>
+                            <span class="las la-rupee-sign"></span>
+                        </div>
+                        <div class="card-progress">
+                            <div class="withdraw_sec">
+                            <small>Balance</small>
+                           <a  class="withdraw-a-tag"> <button class="withdraw_btn">Withdraw</button></a></div>
+                            <div class="card-indicator">
+                                <div class="indicator one" id="balanceIndicator"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <h2 id="Withdrawal"><span class="withdrawal">0</span>.00</h2>
+                            <span class="las la-wallet"></span>
+                        </div>
+                        <div class="card-progress">
+                            <small>Withdrawn</small>
+                            <div class="card-indicator">
+                                <div class="indicator two" style="width: 20%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <h2 id="totalEarnings"><span class="totalEarnings">0</span>.00</h2>
+                            <span class="las la-coins"></span>
+                        </div>
+                        <div class="card-progress">
+                            <small>Total Earnings</small>
+                            <div class="card-indicator">
+                                <div class="indicator three" id="toalIndicator"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <h2 id="investment_amonut"><span class="inversment">0</span>.00</h2>
+                            <span class="las la-hand-holding-usd"></span>
+                        </div>
+                        <div class="card-progress">
+                            <small>Investment</small>
+                            <div class="card-indicator">
+                                <div class="indicator four" id="investIndicator"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="table">
+                    <div class="record-header">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h6 class="card-title">Downline Users</h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <!-- Downline users content -->
+                                            <div class="d-flex align-items-center mb-3">
+                                                <img src="../images/man.png" alt="" width="50" height="50"
+                                                    class="rounded-circle mr-2" />
+                                                <h4 class="m-0">Thalapathy</h4>
+                                                <div class="ml-auto">
+                                                    <span class="text-success"><i class="fas fa-circle"></i>
+                                                        Online</span>
+                                                </div>
+                                            </div>
+                                            <table class="table table-striped table-hover">
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            <span class="text-large">Ajith</span>
+                                                            <span class="text-muted">
+                                                                <i class="far fa-clock"></i>
+                                                                <b><em>Joined 3 Years ago</em></b>
+                                                            </span>
+                                                            <div class="user-details">
+                                                                <a class="btn btn-link user-info" href="#"
+                                                                    data-toggle="modal" data-target="#userInfoModal">
+                                                                    <i class="fas fa-external-link-alt"></i>
+                                                                </a>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <img src="../images/man (1).png" alt="Simone90" width="50"
+                                                                height="50" class="rounded-circle" />
+                                                        </td>
+                                                    </tr>
+
+                                                    <tr>
+                                                        <td>
+                                                            <span class="text-large">Shree</span>
+                                                            <span class="text-muted">
+                                                                <i class="far fa-clock"></i>
+                                                                <b><em>Joined 2 Years ago</em></b>
+                                                            </span>
+                                                            <div class="user-details">
+                                                                <a class="btn btn-link user-info" href="#"
+                                                                    data-toggle="modal" data-target="#userInfoModal">
+                                                                    <i class="fas fa-external-link-alt"></i>
+                                                                </a>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <img src="../images/woman.png" alt="User1" width="50" height="50"
+                                                                class="rounded-circle" />
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            <span class="text-large">Kamal</span>
+                                                            <span class="text-muted">
+                                                                <i class="far fa-clock"></i>
+                                                                <b><em>Joined 1 Year ago</em></b>
+                                                            </span>
+                                                            <div class="user-details">
+                                                                <a class="btn btn-link user-info" href="#"
+                                                                    data-toggle="modal" data-target="#userInfoModal">
+                                                                    <i class="fas fa-external-link-alt"></i>
+                                                                </a>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <img src="../images/man (2).png" alt="User2" width="50"
+                                                                height="50" class="rounded-circle" />
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            <span class="text-large">Joe</span>
+                                                            <span class="text-muted">
+                                                                <i class="far fa-clock"></i>
+                                                                <b><em>Joined 4 Years ago</em></b>
+                                                            </span>
+                                                            <div class="user-details">
+                                                                <a class="btn btn-link user-info" href="#"
+                                                                    data-toggle="modal" data-target="#userInfoModal">
+                                                                    <i class="fas fa-external-link-alt"></i>
+                                                                </a>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <img src="../images/woman (1).png" alt="User3" width="50"
+                                                                height="50" class="rounded-circle" />
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            <span class="text-large">Rithish</span>
+                                                            <span class="text-muted">
+                                                                <i class="far fa-clock"></i>
+                                                                <b><em>Joined 6 Months ago</em></b>
+                                                            </span>
+                                                            <div class="user-details">
+                                                                <a class="btn btn-link user-info" href="#"
+                                                                    data-toggle="modal" data-target="#userInfoModal">
+                                                                    <i class="fas fa-external-link-alt"></i>
+                                                                </a>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <img src="../images/boy.png" alt="User4" width="50" height="50"
+                                                                class="rounded-circle" />
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- User Information Modal -->
+                                <div class="modal fade" id="userInfoModal" tabindex="-1" role="dialog"
+                                    aria-labelledby="userInfoModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="userInfoModalLabel">User Information</h5>
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                    aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <p>Name: Ajith</p>
+                                                <p>Age: 30</p>
+                                                <p>Location: India</p>
+                                                <p>Occupation: Engineer</p>
+                                                <p>ID: 123456</p>
+                                                <p>Plan: Premium</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h6 class="card-title">User Profile</h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <!-- User profile content -->
+
+                                            <table class="table table-condensed">
+                                                <tbody>
+                                                    <tr>
+                                                        <td>Full Name:</td>
+                                                        <td>Thalapathy</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>User ID:</td>
+                                                        <td>12345</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Email:</td>
+                                                        <td>thalapathy@example.com</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Phone Number:</td>
+                                                        <td>1234567890</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Joining Date:</td>
+                                                        <td>2019-01-01</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Downline Count:</td>
+                                                        <td>5</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Total Transactions:</td>
+                                                        <td>20</td>
+                                                    </tr>
+                                                </tbody>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+                    </div>
+                </div>
+            
+            </div>
+            
+        </main>
+        
+    </div>
+   
+
+    <script src="../script/script.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script type="module">
+        let earnings=document.getElementById("earning");
+let totalAmount = 0;
+let withdrawBtn=document.querySelector(".withdraw_btn");
+withdrawBtn.style.display="none";
+let withdrawATag=document.querySelector(".withdraw-a-tag");
+
+let inversment=document.querySelector(".inversment").innerHTML="50000";
+
+
+    if(inversment == 10000){
+
+        // Function to initialize the counter
+    function initCounter() {
+        // Check if counter exists in localStorage
+        if (localStorage.getItem('earning')) {
+            // If counter exists, load its value
+            earnings.innerHTML = localStorage.getItem('earning');
+        } else {
+            // If counter does not exist, initialize it to 0
+            localStorage.setItem('earning', 0);
+        }
+    }
+function silverIncreaseAmount() {
+   
+     // Increment the counter value
+     let currentValue = parseInt(localStorage.getItem('earning'));
+     if(currentValue == 20000){
+    currentValue += 0;
+    }else{
+        currentValue +=200;
+        localStorage.setItem('earning', currentValue);
+        // Update the counter display
+        earnings.innerHTML = currentValue;
+    // totalAmount += 200;
+    }
+}
+window.onload = initCounter;
+
+
+//amount will be added automatically loop function
+function loop(){
+    
+for (let day = 1; day <= 1; day++) {
+  silverIncreaseAmount(); 
+ 
+  
+}
+}
+
+let intervalId=setInterval(loop,3000); // Run it every minute
+
+ //To stop the multiplication after a certain number of times (e.g., 5 times), you can use clearInterval
+ let count = 0;
+const maxCount = 5; // Change this to the desired number of iterations
+
+let stopIntervalId = setInterval(function() {
+  
+    count++;
+    if (count >= maxCount) {
+        clearInterval(intervalId);
+        clearInterval(stopIntervalId);
+        console.log("Multiplication stopped after", maxCount, "iterations.");
+    }
+}, 3000);
+
+//after 10 days withdrawal button  should appear and clickable
+
+
+
+let days=4; //number of days in which money is  kept in account 
+function showWithdrawButton() {
+    
+    if (days > 0) {
+      setTimeout(function () {
+        
+          days--;
+          showWithdrawButton();
+          console.log(days + ' days left until withdraw button appears');
+      }, 3000);
+      } else {
+         withdrawBtn.style.display = " block";
+         withdrawATag.setAttribute( "href" , "/withdraw");
+     }
+     }
+showWithdrawButton();
+
+}
+else if(inversment  == 25000){
+
+//gold plan
+
+// Function to initialize the counter
+function initCounter() {
+        // Check if counter exists in localStorage
+        if (localStorage.getItem('goldearning')) {
+            // If counter exists, load its value
+            earnings.innerHTML = localStorage.getItem('goldearning');
+        } else {
+            // If counter does not exist, initialize it to 0
+            localStorage.setItem('goldearning', 0);
+        }
+    }
+
+function goldIncreaseAmount() {
+    let currentValue = parseInt(localStorage.getItem('goldearning'));
+    if(currentValue == 50000){
+    currentValue += 0;
+    }else{
+     // Increment the counter value
+    
+        currentValue +=500;
+        localStorage.setItem('goldearning', currentValue);
+        // Update the counter display
+        earnings.innerHTML = currentValue;
+    // totalAmount += 200;
+    }
+}
+window.onload = initCounter;
+
+
+//amount will be added automatically loop function
+function loop(){
+    
+for (let day = 1; day <= 1; day++) {
+   
+  goldIncreaseAmount(); 
+    
+  
+}
+}
+let intervalId=setInterval(loop,3000); // Run it every minute
+
+ //To stop the multiplication after a certain number of times (e.g., 5 times), you can use clearInterval
+ let count = 0;
+const maxCount = 5; // Change this to the desired number of iterations
+
+let stopIntervalId = setInterval(function() {
+  
+    count++;
+    if (count >= maxCount) {
+        clearInterval(intervalId);
+        clearInterval(stopIntervalId);
+        console.log("Multiplication stopped after", maxCount, "iterations.");
+    }
+}, 3000);
+
+//after 10 days withdrawal button  should appear and clickable
+
+
+
+let days=4; //number of days in which money is  kept in account 
+function showWithdrawButton() {
+    
+    if (days > 0) {
+      setTimeout(function () {
+        
+          days--;
+          showWithdrawButton();
+          console.log(days + ' days left until withdraw button appears');
+      }, 3000);
+      } else {
+         withdrawBtn.style.display = " block";
+         withdrawATag.setAttribute( "href" , "/withdraw");
+     }
+     }
+showWithdrawButton();
+}
+else if(inversment == 50000){
+//diamond plan
+
+// Function to initialize the counter
+function initCounter() {
+        // Check if counter exists in localStorage
+        if (localStorage.getItem('diamondearning')) {
+            // If counter exists, load its value
+            earnings.innerHTML = localStorage.getItem('diamondearning');
+        } else {
+            // If counter does not exist, initialize it to 0
+            localStorage.setItem('diamondearning', 0);
+        }
+    }
+function diamondIncreaseAmount() {
+   
+     // Increment the counter value
+     let currentValue = parseInt(localStorage.getItem('diamondearning'));
+     if(currentValue == 100000){
+    currentValue += 0;
+    }else{
+        currentValue +=1000;
+        localStorage.setItem('diamondearning', currentValue);
+        // Update the counter display
+        earnings.innerHTML = currentValue;
+    // totalAmount += 200;
+    }
+}
+window.onload = initCounter;
+
+
+//amount will be added automatically loop function
+function loop(){
+    
+for (let day = 1; day <= 1; day++) {
+  diamondIncreaseAmount(); 
+  
+  
+}
+}
+let intervalId=setInterval(loop,3000); // Run it every minute
+
+ //To stop the multiplication after a certain number of times (e.g., 5 times), you can use clearInterval
+ let count = 0;
+const maxCount = 5; // Change this to the desired number of iterations
+
+let stopIntervalId = setInterval(function() {
+  
+    count++;
+    if (count >= maxCount) {
+        clearInterval(intervalId);
+        clearInterval(stopIntervalId);
+        console.log("Multiplication stopped after", maxCount, "iterations.");
+    }
+}, 3000);
+
+//after 10 days withdrawal button  should appear and clickable
+
+
+
+let days=4; //number of days in which money is  kept in account 
+function showWithdrawButton() {
+    
+    if (days > 0) {
+      setTimeout(function () {
+        
+          days--;
+          showWithdrawButton();
+          console.log(days + ' days left until withdraw button appears');
+      }, 3000);
+      } else {
+         withdrawBtn.style.display = " block";
+         withdrawATag.setAttribute( "href" , "/withdraw");
+     }
+     }
+showWithdrawButton();
+}
+else if(inversment == 100000){
+
+//platinum plan
+
+// Function to initialize the counter
+function initCounter() {
+        // Check if counter exists in localStorage
+        if (localStorage.getItem('platinumearning')) {
+            // If counter exists, load its value
+            earnings.innerHTML = localStorage.getItem('platinumearning');
+        } else {
+            // If counter does not exist, initialize it to 0
+            localStorage.setItem('platinumearning', 0);
+        }
+    }
+function platinumIncreaseAmount() {
+   
+     // Increment the counter value
+     let currentValue = parseInt(localStorage.getItem('platinumearning'));
+     if(currentValue == 200000){    
+    currentValue += 0;
+    }else{
+        currentValue +=2000;
+        localStorage.setItem('platinumearning', currentValue);
+        // Update the counter display
+        earnings.innerHTML = currentValue;
+    // totalAmount += 200;
+    }
+}
+window.onload = initCounter;
+
+
+//amount will be added automatically loop function
+function loop(){
+    
+for (let day = 1; day <= 1; day++) {
+  platinumIncreaseAmount(); 
+  
+  
+}
+}
+
+let intervalId=setInterval(loop,3000); // Run it every minute
+
+ //To stop the multiplication after a certain number of times (e.g., 5 times), you can use clearInterval
+ let count = 0;
+const maxCount = 5; // Change this to the desired number of iterations
+
+let stopIntervalId = setInterval(function() {
+  
+    count++;
+    if (count >= maxCount) {
+        clearInterval(intervalId);
+        clearInterval(stopIntervalId);
+        console.log("Multiplication stopped after", maxCount, "iterations.");
+    }
+}, 3000);
+
+//after 10 days withdrawal button  should appear and clickable
+
+
+
+let days=4; //number of days in which money is  kept in account 
+function showWithdrawButton() {
+    
+    if (days > 0) {
+      setTimeout(function () {
+        
+          days--;
+          showWithdrawButton();
+          console.log(days + ' days left until withdraw button appears');
+      }, 3000);
+      } else {
+         withdrawBtn.style.display = " block";
+         withdrawATag.setAttribute( "href" , "/withdraw");
+     }
+     }
+showWithdrawButton();
+    }
+    else{
+        earnings.innerHTML="0";
+        withdrawBtn.style.display="none";
+    }
+
+    </script>
+    
+</body>
+</html>

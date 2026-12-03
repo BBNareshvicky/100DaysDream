@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>plan</title>
+    <link rel="stylesheet" href="navv.css">
+    <link rel="stylesheet" href="foot.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+      .plan-container
+      {
+        width: 100%;
+        height: 100vh;
+      }
+      .card-container{
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+    .card{
+        width: 260px;
+        background-color: #f0f0f0;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0px 2px 4px rgba(0,0,0,0.2);
+        margin: 20px;
+    }
+    .card-content{
+        padding: 16px;
+    }
+    .card-content h2{
+        font-size: 22px;
+        margin-bottom: 8px;
+    }
+    .card-content p{
+        color:#666;
+        font-size: 15px;
+        line-height: 1.3;
+    }
+    .card-content .btn{
+        display: inline-block;
+        padding: 8px 16px;
+        background-color: #333;
+        text-decoration: none;
+        border-radius: 4px;
+        margin-top: 16px;
+        color:#fff;
+    }
+    .card:hover{
+        box-shadow: 0px 0px 15px gray;
+        transition: 1s;
+    } 
+    .card h2{
+      margin-top: -10px;
+      border-radius: 25px;
+      color: #f0f0f0;
+      background-color: steelblue;
+      text-align: center;
+      padding: 10px;
+    }
+    .card-content i{
+      margin-top: 10px;
+    }
+    .card-content span{
+      margin-left: 10px;
+    }
+    h1{
+      text-align: center;
+    }
+    .card a{
+      text-decoration: none;
+      background-color: steelblue;
+      color: #f0f0f0;
+      padding: 10px;
+      border-radius: 15px;
+      margin-left: 70px;
+    }
+
+    .container
+    {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+    }
+    .left-con img{
+      border-radius: 20px;
+      
+    }
+    .left-con{
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      margin-left: 25px;
+      font-size:19px;
+    }
+    .left-con h3
+    {
+      width: fit-content;
+    
+     margin-bottom: 20px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid black;
+    }
+    .right-con{
+      height: 400px;
+     display: flex;
+     flex-direction: column;
+     justify-content: space-evenly;
+      font-size: 19px;
+    }
+    .right-con h3
+    {
+      width: fit-content;
+    
+     margin-bottom: 20px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid black;
+    }
+    .image{
+      position: relative;
+    }
+    .image h1{
+      position: absolute;
+      left:700px;
+      top: 80px;
+      color: white;
+      font-size: 40px;
+    }
+    .left img{
+      margin-left: 25px;
+    }
+    .right{
+      margin-left: 700px;
+      font-size: 19px;
+      margin-top: -200px;
+    }
+    .right ul li{
+      font-size: 19px;
+      list-style: number;
+      margin-left: -20px;
+    }
+
+  @media screen and (max-width: 768px) {
+
+    #head{
+      width:100%;
+      font-size: 20px;
+    }
+    .card{
+      width: 200px;
+    }
+    .card-content h2{
+      font-size: 18px;
+    }
+    .card-content span{
+      font-size: 13px;
+    }
+    #anchor-btn{
+      position: relative;
+        left: -20px;
+    }
+    .left-con img{
+      width: 300px;
+      height: 200px;
+    }
+  }
+    </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+       <a href=""><img src="../images/logo 100.jpg" alt=""><h3>100 DAY DREAM</h3></a>
+    </div>
+    <div class="toggle">
+        <a href="#"><ion-icon name="menu-outline"></ion-icon></a>
+    </div>
+    <ul class="menu">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="plan.html">Plans</a></li>
+        <li><a href="testimonial.html">Testimonial</a></li>
+        <li><a href="contact.html">contact</a></li>
+        <li><a href="login.html" id="log">Register</a></li>
+    </ul>
+</nav>
+<div class="plan-container">
+  <h1 id="head">Plans and features</h1>
+    <div class="card-container">
+        <div class="card">
+            <div class="card-content">
+                <h2>Silver(10,000)</h2>
+                <i class="fa-solid fa-arrow-right"></i><span>200 per day</span><br><br>
+                <i class="fa-solid fa-arrow-right"></i><span>2,000 in 10 days</span><br><br>
+                <i class="fa-solid fa-arrow-right"></i><span>Withdraw once in 10 days</span><br><br>
+                <i class="fa-solid fa-arrow-right"></i><span>20,000 in 100 days</span><br><br><br>
+                <a href="" id="anchor-btn">Purchase</a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-content">
+                <h2>Gold(25,000)</h2>
+                <i class="fa-solid fa-arrow-right"></i><span>500 per day</span><br><br>
+                <i class="fa-solid fa-arrow-right"></i><span>5,000 in 10 days</span><br><br>
+                <i class="fa-solid fa-arrow-right"></i><span>Withdraw once in 10 days</span><br><br>
+                <i class="fa-solid fa-arrow-right"></i><span>50,000 in 100 days</span><br><br><br>
+                <a href="" id="anchor-btn">Purchase</a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-content">
+                <h2>Diamond(50,000)</h2>
+                <i class="fa-solid fa-arrow-right"></i><span>1000 per day</span><br><br>
+                <i class="fa-solid fa-arrow-right"></i><span>10,000 in 10 days</span><br><br>
+                <i class="fa-solid fa-arrow-right"></i><span>Withdraw once in 10 days</span><br><br>
+                <i class="fa-solid fa-arrow-right"></i><span>1,00,000 in 100 days</span><br><br><br>
+                <a href="" id="anchor-btn">Purchase</a>
+            </div>
+        </div>
+        <div class="card">
+          <div class="card-content">
+              <h2>Platinum(1,00,000)</h2>
+              <i class="fa-solid fa-arrow-right"></i><span>2000 per day</span><br><br>
+                <i class="fa-solid fa-arrow-right"></i><span>20,000 in 10 days</span><br><br>
+                <i class="fa-solid fa-arrow-right"></i><span>Withdraw once in 10 days</span><br><br>
+                <i class="fa-solid fa-arrow-right"></i><span>2,00,000 in 100 days</span><br><br><br>
+                <a href="" id="anchor-btn">Purchase</a>
+          </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="content">
+        <div class="left-con">
+          <img src="../images/plan.png" alt="" height="300px" width="500px"><br><br>
+          <h3>Plan D (Diamond-1,00,000)</h3>
+          <p>First you will pay 1,00,000 then you will get rupees 2000 daily <br>
+             in yours registered bank account.you can withdraw that money <br>
+            for once in ten days as rupees 20,000.in 100 days your 1,00,000 <br>
+             will change into 2,00,000</p>
+         
+        </div>
+      </div>
+      <div class="right-con">
+        <h3>Plan A (Silver-10,000)</h3>
+          <p>First you will pay 10,000 then you will get rupees 200 daily <br>
+             in yours registered bank account.you can withdraw that money <br>
+            for once in ten days as rupees 2,000.in 100 days your 10,000 <br>
+             will change into 20,000</p><br>
+
+             <h3>Plan B (Gold-25,000)</h3>
+          <p>First you will pay 25,000 then you will get rupees 500 daily <br>
+             in yours registered bank account.you can withdraw that money <br>
+            for once in ten days as rupees 5,000.in 100 days your 25,000 <br>
+             will change into 50,000</p><br>
+             <h3>Plan C (Platinum-50,000)</h3>
+             <p>First you will pay 50,000 then you will get rupees 1000 daily <br>
+                in yours registered bank account.you can withdraw that money <br>
+               for once in ten days as rupees 10,000.in 100 days your 50,000 <br>
+                will change into 1,00,000</p>
+             
+      </div>
+    </div><br><br>
+    <div class="contents">
+    <div class="image">
+      <img src="../images/plan1.jpg" alt="" height="250px" width="100%">
+      <h1>REFERRAL BONUS</h1>
+    </div>
+    </div><br><br>
+    <div class="footer">
+      <div class="left">
+        <img src="../images/plan2.jpg" alt="" width="500px">
+      </div>
+      <div class="right">
+        <h2>Refferal Bonus</h2>
+      <ul>
+        <li>If you reffer anyone and they joined under you,</li><br>
+        <li>you will get rupees 1000 as a Refferal bonus,</li><br>
+        <li>For each refferal you will get your 1000.</li>
+      </ul>
+      </div>
+    </div>
+    <footer class="footer">
+      <div class="container-1">
+        <div class="row">
+          <div class="footer-col">
+            <h4>company</h4>
+            <ul>
+              <li><a href="#">100 DAYS DREAM</a></li>
+ 
+            </ul>
+         <p style="color: steelblue;">Welcome to 100 days dream ...</p>
+          </div>
+          <div class="footer-col">
+            <h4>Information</h4>
+            <ul>
+              <li><a href="sample.html">About Us</a></li>
+              <li><a href="testimonial.html">Testinmonial</a></li>
+              <li><a href="plan.html">Plans</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>contact Us</h4>
+            <ul>
+              <li><a href="#">+91 9080487373</a></li>
+              <li><a href="#">mlm@gamil.com</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>follow us</h4>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+   </footer>
+ 
+  </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" 
+    integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" 
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script>
+      $(function(){
+          $(".toggle").on("click",function(){
+              if($(".menu").hasClass("active")){
+                  $(".menu").removeClass("active");
+                  $(this).find("a").html("<ion-icon name='menu-outline'></ion-icon>");
+              }else{
+                  $(".menu").addClass("active");
+                  $(this).find("a").html("<ion-icon name='close-outline'></ion-icon>");
+              }
+          })
+      })
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdrawal Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: steelblue;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            outline: none;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            width: 100px;
+            padding: 10px;
+            background-color: green;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            margin: 0 auto; 
+        }
+
+        input[type="submit"]:hover {
+            background-color: darkgreen; /* Change color on hover */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Withdrawal Form</h2>
+    <form action="#" method="post" >
+
+        <input type="text" name="accname"  value="<%= withdrawuserfind.name %>" readonly>
+        <input type="text" name="accnumber"  value="<%= withdrawuserfind.accnumber%>" readonly>
+        <input type="text" name="ifscnumber"  value="<%= withdrawuserfind.ifsc %>"  readonly>
+        <input type="text" name="bankname"   value="<%= withdrawuserfind.bankname %>" readonly>
+        <input type="text" name="withamount"  value="<%= withdrawuserfind.withamount %>" readonly onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+        <input type="submit" value="Submit">
+       
+    </form>
+    <a href="/download" class="generate">Generate pdf</a>
+    
+</div>
+
+
+
+</body>
+</html>
+<script>
+    let generate=document.querySelector(".generate");
+    let download= document.querySelector(".download");
+    download.style.display="none";
+    generate.addEventListener("click",()=>{
+      generate.style.display="none";
+      download.style.display="block";
+    })
+    download.addEventListener("click",()=>{
+      download.style.display="none";
+      generate.style.display="block";
+    })
+</script>
+
+    <!-- <script src="https://code.jquery.com/jquery-3.6.3.js" integrity="sha256-nQLuAZGRRcILA+6dMBOvcRh5Pe310sBpanc6+QBmyVM=" crossorigin="anonymous"></script>
+    <script>
+         $("#add").submit(function(event){           
+           
+           event.preventDefault();
+         
+           var values = $(this).serializeArray();
+           console.log(values);
+    var data = {}
+$.map(values, function(n, i){
+        data[n['name']] = n['value']
+    })
+ $.ajax( {
+        "url" : `http://localhost:10004/store/${data.id}`,
+        "method" : "PUT",
+        "data" : data
+    }).done(function(response){
+       
+        console.log("connected");
+    })
+       
+       })
+    </script> -->

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+    <title>Payout Request</title>
+    <link rel="stylesheet" href="../css/admin/style.css">
+    <link rel="stylesheet"
+        href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        :root {
+            --main-color: #22BAA0;
+            --color-dark: #34425A;
+            --text-grey: #B0B0B0;
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        .box {
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 20px;
+            background-color: #22BAA0;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            height: 120px;
+            /* Adjusted height */
+        }
+
+        .box h2 {
+            color: #34425A;
+            font-weight: bold;
+            font-size: 24px;
+            /* Adjusted font size */
+            align-items: center;
+        }
+
+        .box p {
+            color: white;
+            font-size: 24px;
+        }
+
+        .recent-requests-table {
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+
+        #recent-requests-table thead tr {
+            background-color: #34425A;
+            /* Changed background color */
+            color: #fff;
+        }
+        #recent-requests-table thead tr th{
+            color: white;
+        }
+
+       
+        .recent-requests-table th,
+        .recent-requests-table td {
+            border: none;
+        }
+
+        .recent-requests-table tbody tr:nth-child(even) {
+            background-color: white;
+        }
+
+        .export-btn {
+            background-color: var(--main-color);
+            /* Changed background color */
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .export-btn:hover {
+            background-color: #1c8c73;
+            /* Darker shade of main color on hover */
+        }
+
+        .search-bar {
+            margin-bottom: 20px;
+            width: 200px;
+            /* Adjusted width */
+            border: 1px solid var(--color-dark);
+            /* Border color */
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-bar input {
+            width: 200px;
+            /* Adjusted width */
+            padding: 5px 0;
+            /* Removed horizontal padding */
+            border: none;
+            outline: none;
+        }
+
+        .search-bar i {
+            margin-right: 10px;
+            color: var(--color-dark);
+        }
+
+        .filter-dropdown {
+            margin-bottom: 20px;
+            width: 200px;
+            /* Adjusted width */
+            border: 1px solid var(--color-dark);
+            /* Border color */
+            border-radius: 5px;
+        }
+
+        .filter-dropdown select {
+            width: 100%;
+            padding: 5px;
+            border: none;
+            outline: none;
+            background-color: transparent;
+            color: var(--color-dark);
+        }
+
+        .no-user-found {
+            color: #34425A;
+            font-style: bold;
+            display: none;
+        }
+
+        #recent-requests-table tbody td {
+            text-align: center;
+        }
+
+        #recent-requests-table thead th {
+            text-align: center;
+        }
+    </style>
+
+</head>
+
+<body>
+    <input type="checkbox" id="menu-toggle">
+    <div class="sidebar">
+        <div class="side-header">
+            <h3>100<span> Days Dream</span></h3>
+        </div>
+
+        <div class="side-content">
+            <div class="profile">
+                <div class="profile-img bg-img" style="background-image: url(../images/admin.jpg)"></div>
+                <h4>Admin</h4>
+
+            </div>
+
+            <div class="side-menu">
+                <ul>
+                    <li>
+                        <a href="/admin-dashboard">
+                            <span class="las la-home"></span>
+                            <small>Dashboard</small>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/payoutRequest" class="active">
+                            <span class="lar la-credit-card"></span>
+                            <small>Payout Requests</small>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="report.html">
+                            <span class="las la-clipboard-list"></span>
+                            <small>Report</small>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="plans.html">
+                            <span class="las la-signal"></span>
+                            <small>My Account</small>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin-mail">
+                            <span class="las la-envelope-open-text"></span>
+                            <small>Internal Mail</small>
+                        </a>
+
+                    </li>
+                    <li>
+                        <a href="deposite.html">
+                            <span class="las la-cog"></span>
+                            <small>Settings</small>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+
+        <header>
+            <div class="header-content">
+                <label for="menu-toggle">
+                    <span class="las la-bars"></span>
+                </label>
+
+                <div class="header-menu">
+
+                    <div class="user">
+                        <div class="bg-img" style="background-image: url(../images/admin.jpg)"></div>
+
+                        <span class="las la-power-off"></span>
+                        <a href="/register" class="Logout"><span>Logout</span></a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <main>
+            <div class="page-header">
+                <h1>Payout Requests</h1>
+                <small>Home / Payout Requests</small>
+            </div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="box">
+                            <h2>Total Payment Released <i class="fas fa-dollar-sign"></i></h2>
+                            <p>50,000</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="box">
+                            <h2>Payment Pending <i class="fas fa-exclamation-circle"></i></h2>
+                            <p>10,000</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="box">
+                            <h2>Next Payment Amount <i class="fas fa-money-check-alt"></i></h2>
+                            <p>15,000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <h2 class="mb-4">Recent Payout Requests</h2>
+
+                         <div class="record-header">
+                        
+                        <div class="browse">
+                            <input type="search" placeholder="Search User" class="record-search" onkeyup="searchUsers(this.value)">
+                        </div>
+                        <div class="filter">
+                            <select id="statusFilter" onchange="filterUsers(this.value)">
+                                <option value="all">All</option>
+                                <option value="approved">Approved</option>
+                                <option value="pending">Pending</option>
+                            </select>
+                            
+                        </div>
+                    </div>
+
+                        <div class="table-responsive recent-requests-table">
+                            <table class="table table-bordered mb-0" id="recent-requests-table">
+                                <thead>
+                                    <tr>
+                                        <th>User ID</th>
+                                        <th>User Name</th>
+                                        <th>Plan</th>
+                                        <th>Requested Amount</th>
+                                        <th>Last Withdrawal</th>
+                                        <th>Current Withdrawal Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% findwithdraws.map((user)=>{%>
+                                    <tr>
+                                        <td><%= user._id %></td>
+                                        <td><%= user.name %></td>
+                                        <td><%= user.plan %></td>
+                                        <td><%= user.withamount %></td>
+                                        <td>March 21, 2024</td>
+                                            <!-- <span  style="font-size: 14px;">Pending</span> -->
+                                            <td> <a href="/pdf?id=<%= user._id %>" class="inactive" style="font-size: 14px; text-decoration: none;"> view</a></td>
+                                       <td> <a class="del" data-id=<%= user._id %>> delete</a></td>
+                                        
+                                        <% }) %>
+                                    </tr>
+                                    <!-- <tr>
+                                        <td>02</td>
+                                        <td>Ajith</td>
+                                        <td>Premium</td>
+                                        <td>20,000</td>
+                                        <td>March 29, 2024</td>
+                                        <td>
+                                            <span class="active" style="font-size: 14px;">Approved</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>07</td>
+                                        <td>Karthick</td>
+                                        <td>Silver</td>
+                                        <td>0</td>
+                                        <td>Augest 27, 2020</td>
+                                        <td>
+                                            <span class="active" style="font-size: 14px;">Approved</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>06</td>
+                                        <td>Kamal</td>
+                                        <td>Platinum</td>
+                                        <td>10,000</td>
+                                        <td>March 31, 2024</td>
+                                        <td>
+                                            <span class="active" style="font-size: 14px;">Approved</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>04</td>
+                                        <td>Shree</td>
+                                        <td>Silver</td>
+                                        <td>2,000</td>
+                                        <td>March 31, 2024</td>
+                                        <td>
+                                            <span class="inactive" style="font-size: 14px;">Pending</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>03</td>
+                                        <td>Joe</td>
+                                        <td>Gold</td>
+                                        <td>0</td>
+                                        <td>Aguest 13, 2019</td>
+                                        <td>
+                                            <span class="active" style="font-size: 14px;">Approved</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>05</td>
+                                        <td>Rithish</td>
+                                        <td>Silver</td>
+                                        <td>2,000</td>
+                                        <td>March 21, 2024</td>
+                                        <td>
+                                            <span class="active" style="font-size: 14px;">Approved</span>
+                                        </td>
+                                    </tr> -->
+                                    <!-- Add more rows as needed -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="no-user-found">No user found</p>
+                        <button onclick="exportTableToExcel('recent-requests-table', 'PayoutRequests.xls')"
+                            class="btn btn-primary mt-3 export-btn">Export to Excel</button>
+                    </div>
+                </div>
+            </div>
+
+
+        </main>
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.3.js" integrity="sha256-nQLuAZGRRcILA+6dMBOvcRh5Pe310sBpanc6+QBmyVM=" crossorigin="anonymous"></script>
+    <script>
+        function exportTableToExcel(tableID, filename = '') {
+            var table = document.getElementById(tableID);
+            var html = table.outerHTML;
+            var url = 'data:application/vnd.ms-excel,' + encodeURIComponent(html);
+
+            var downloadLink = document.createElement("a");
+            downloadLink.href = url;
+            downloadLink.download = filename;
+
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+        }
+
+        document.querySelector('.record-search').addEventListener('keyup', function() {
+    var searchValue = this.value.toLowerCase();
+    var rows = document.querySelectorAll('#recent-requests-table tbody tr');
+    var noUserFoundMessage = document.querySelector('.no-user-found');
+    var userFound = false;
+    rows.forEach(function(row) {
+        var name = row.querySelector('td:nth-child(2)').innerText.toLowerCase();
+        var id = row.querySelector('td:nth-child(1)').innerText.toLowerCase();
+        if (name.indexOf(searchValue) > -1 || id.indexOf(searchValue) > -1) {
+            row.style.display = '';
+            userFound = true;
+        } else {
+            row.style.display = 'none';
+        }
+    });
+    if (!userFound) {
+        noUserFoundMessage.style.display = 'block';
+    } else {
+        noUserFoundMessage.style.display = 'none';
+    }
+});
+
+
+        // Function to filter table by status
+        function filterUsers(status) {
+    var rows = document.querySelectorAll("#recent-requests-table tbody tr");
+    rows.forEach(function(row) {
+        var statusCell = row.querySelector("td:nth-child(6) span");
+        if (status === "all" || statusCell.innerText.toLowerCase() === status.toLowerCase()) {
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+    });
+}
+
+
+
+
+    
+        $(".del").click(function(){
+                let id=$(this).attr("data-id")
+                console.log("dels");
+                $.ajax({
+                    "url":`http://localhost:4000/withdrawuserfind/${id}`,
+                    "method":"DELETE"
+                   
+                }).done(function(response)
+                {
+                    console.log("deleted");
+                    location.reload();
+                })
+        }
+
+        )
+    </script>
+
+</body>
+
+</html>

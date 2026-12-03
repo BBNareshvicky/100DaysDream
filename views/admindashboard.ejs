@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="../css/admin/style.css">
+    <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+<style>
+
+
+
+
+
+
+
+
+</style>
+
+</head>
+<body>
+   <input type="checkbox" id="menu-toggle">
+    <div class="sidebar">
+        <div class="side-header">
+            <h3>100<span> Days Dream</span></h3>
+        </div>
+        
+        <div class="side-content">
+            <div class="profile">
+                <div class="profile-img bg-img" style="background-image: url(../images/admin.jpg)"></div>
+                <h4>Admin</h4>
+               
+            </div>
+
+            <div class="side-menu">
+                <ul>
+                    <li>
+                       <a href="/admin-dashboard" class="active">
+                            <span class="las la-home"></span>
+                            <small>Dashboard</small>
+                        </a>
+                    </li>
+                    <li>
+                       <a href="/payoutRequest">
+                            <span class="lar la-credit-card"></span>
+                            <small>Payout Requests</small>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/report">
+                            <span class="las la-clipboard-list"></span>
+                            <small>Report</small>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="plans.html">
+                            <span class="las la-signal"></span>
+                            <small>My Account</small>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin-mail">
+                            <span  class="las la-envelope-open-text"></span>
+                            <small>Internal Mail</small>
+                        </a>
+                        
+                    </li>
+                    <li>
+                        <a href="deposite.html">
+                            <span class="las la-cog"></span>
+                            <small>Settings</small>
+                        </a>           
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        
+        <header>
+            <div class="header-content">
+                <label for="menu-toggle">
+                    <span class="las la-bars"></span>
+                </label>
+                
+                <div class="header-menu">
+                    
+                    <div class="user">
+                        <div class="bg-img" style="background-image: url(../images/admin.jpg)"></div>
+                        
+                        <span class="las la-power-off"></span>
+                        <a href="/register" class="Logout"><span>Logout</span></a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        
+        <main>
+            
+            <div class="page-header">
+                <h1>Dashboard</h1>
+                <small>Home / Dashboard</small>
+            </div>
+            
+            <div class="page-content">
+            
+                <div class="analytics">
+
+                    <div class="card" style="background-color: #22baa0;">
+                        <div class="card-head">
+                            <h2 id="balance" style="color: #34425A;" >420</h2>
+                            <span class="las la-users" style="color: #34425A;"></span>
+                        </div>
+                        <div class="card-progress">
+                            <small style="color: #34425A;">Total users</small>
+                            <div class="card-indicator">
+                                <div class="indicator one" id="balanceIndicator" style="width: 40%; ;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="background-color: #22baa0;">
+                        <div class="card-head">
+                            <h2 id="Withdrawal" style="color: #34425A;">2,55,000</h2>
+                            <span class="las la-wallet" style="color: #34425A;"></span>
+                        </div>
+                        <div class="card-progress">
+                            <small style="color: #34425A;">Total Requested</small>
+                            <div class="card-indicator">
+                                <div class="indicator two" style="width: 20%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="background-color: #22baa0;">
+                        <div class="card-head">
+                            <h2 id="totalEarnings" style="color: #34425A;" >72</h2>
+                            <span class="las la-user-friends" style="color: #34425A;"></span>
+                        </div>
+                        <div class="card-progress">
+                            <small style="color: #34425A;">Total Referral</small>
+                            <div class="card-indicator">
+                                <div class="indicator three" id="toalIndicator" style="width: 30%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="background-color: #22baa0;">
+                        <div class="card-head">
+                            <h2 id="investment_amonut" style="color: #34425A;">6,75,000</h2>
+                            <span class="las la-hand-holding-usd" style="color: #34425A;"></span>
+                        </div>
+                        <div class="card-progress">
+                            <small style="color: #34425A;">Total Investment</small>
+                            <div class="card-indicator">
+                                <div class="indicator four" id="investIndicator" style="width: 70%;"></div>
+                            </div>
+                        </div>
+                    </div>  
+
+                </div>
+
+
+                <div class="records table-responsive">
+
+                    <div class="record-header">
+                        
+                        <div class="browse">
+                            <input type="search" placeholder="Search User" class="record-search" onkeyup="searchUsers(this.value)">
+                        </div>
+                        <div class="filter">
+                            <select id="statusFilter" onchange="filterUsers(this.value)">
+                                <option value="all">All</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div  id="userTable">
+                        <table width="100%">
+                            <thead >
+                                <tr style="background-color: #34425A; color: white;">
+                                    <th>User ID</th>
+                                    <th>Name</th>
+                                    <th>Referral</th>
+                                    <th>Joined Date</th>
+                                    <th>Plan</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>01</td>
+                                    <td>
+                                        <div class="client">
+                                           <div class="client-img bg-img" style="background-image: url(../images/man.png)"></div>
+                                            <div class="client-info">
+                                                <h4>Thalapathy</h4>
+                                                <small>Thalapathy@gmial.com</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        30 April, 2022
+                                    </td>
+                                    <td>
+                                        Gold
+                                    </td>
+                                    <td>
+                                       
+                                            <span class="active" style="font-size: 14px;">Active</span>
+                                       
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>02</td>
+                                    <td>
+                                        <div class="client">
+                                           <div class="client-img bg-img" style="background-image: url(../images/man\ \(2\).png)"></div>
+                                            <div class="client-info">
+                                                <h4>Ajith</h4>
+                                                <small>ajith@gmail.com</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        19 June, 2023
+                                    </td>
+                                    <td>
+                                      Diamond
+                                    </td>
+                                    <td>
+                                        <span class="active" style="font-size: 14px;">Active</span>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>03</td>
+                                    <td>
+                                        <div class="client">
+                                           <div class="client-img bg-img" style="background-image: url(../images/woman.png)"></div>
+                                            <div class="client-info">
+                                                <h4>Joe</h4>
+                                                <small>joe@gmail.com</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        3
+                                    </td>
+                                    <td>
+                                        3 May, 2019
+                                    </td>
+                                    <td>
+                                        Gold
+                                    </td>
+                                    <td>
+                                        <span class="inactive" style="font-size: 14px;">Inactive</span>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>04</td>
+                                    <td>
+                                        <div class="client">
+                                           <div class="client-img bg-img" style="background-image: url(../images/woman\ \(1\).png)"></div>
+                                            <div class="client-info">
+                                                <h4>Shree</h4>
+                                                <small>Shree@gmail.com</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        19 December, 2023
+                                    </td>
+                                    <td>
+                                        Silver
+                                    </td>
+                                    <td>
+                                        <span class="active" style="font-size: 14px;">Active</span>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>05</td>
+                                    <td>
+                                        <div class="client">
+                                           <div class="client-img bg-img" style="background-image: url(../images/boy.png)"></div>
+                                            <div class="client-info">
+                                                <h4>Rithish</h4>
+                                                <small>Rithish@gmial.com</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        8 November, 2022
+                                    </td>
+                                    <td>
+                                        <span class="paid">Silver</span>
+                                    </td>
+                                    <td>
+                                        <span class="active" style="font-size: 14px;">Active</span>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>06</td>
+                                    <td>
+                                        <div class="client">
+                                           <div class="client-img bg-img" style="background-image: url(../images/man\ \(1\).png)"></div>
+                                            <div class="client-info">
+                                                <h4>Kamal</h4>
+                                                <small>Kamal@gmail.com</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        4
+                                    </td>
+                                    <td>
+                                        29 July, 2021
+                                    </td>
+                                    <td>
+                                        Platinum
+                                    </td>
+                                    <td>
+                                        <span class="active" style="font-size: 14px;">Active</span>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>07</td>
+                                    <td>
+                                        <div class="client">
+                                           <div class="client-img bg-img" style="background-image: url(../images/man.png)"></div>
+                                            <div class="client-info">
+                                                <h4>Karthick</h4>
+                                                <small>Karthick@gmail.com</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        17 April, 2020
+                                    </td>
+                                    <td>
+                                      Silver
+                                    </td>
+                                    <td>
+                                        <span class="inactive" style="font-size: 14px;">Inactive</span>
+
+                                    </td>
+                                </tr>
+                               
+                                
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="noUserFound" style="display: none; color: #34425A;">No user found</div>
+
+                </div>
+
+                    </div>
+                </div>
+            
+            </div>
+            
+        </main>
+        
+    </div>
+
+    <script>
+        function searchUsers(query) {
+            query = query.toLowerCase(); // Convert input to lowercase for case-insensitive search
+            const tableRows = document.querySelectorAll('#userTable tbody tr');
+            let found = false;
+        
+            tableRows.forEach(row => {
+                const userId = row.querySelector('td:nth-child(1)').innerText.toLowerCase();
+                const userName = row.querySelector('.client-info h4').innerText.toLowerCase();
+        
+                if (userId.includes(query) || userName.includes(query)) {
+                    row.style.display = '';
+                    found = true;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        
+            const noUserFoundDiv = document.getElementById('noUserFound');
+            if (found) {
+                noUserFoundDiv.style.display = 'none';
+            } else {
+                noUserFoundDiv.style.display = '';
+            }
+        }
+
+
+        function filterUsers(status) {
+    var rows = document.querySelectorAll("#userTable tbody tr");
+    rows.forEach(function(row) {
+        var statusCell = row.querySelector("td:nth-child(6) span");
+        if (status === "all" || statusCell.classList.contains(status)) {
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+    });
+}
+
+        </script>
+
+    
+</body>
+</html>

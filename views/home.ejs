@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" 
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../css/navv.css">
+    <link rel="stylesheet" href="../css/foot.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        #carouselExampleAutoplaying {
+            margin-top: -20px;
+            width: 100%;
+            background-image: url("../images/Rectangle\ 94.png");
+        }
+
+        #parrent {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            flex-direction: row;
+            height: 600px;
+            align-items: center;
+            border: 2px solid white;
+        }
+
+        #parrent h2,
+        p {
+            color: white;
+        }
+
+        #parrent h2 {
+            font-size: 39px;
+        }
+
+        #parrent p {
+            font-size: 20px;
+        }
+
+        #parrent button {
+            background-color: steelblue;
+            padding: 15px;
+            border: none;
+            border-radius: 20px;
+        }
+
+        .child {
+            display: flex;
+            align-items: center;
+
+            flex-direction: column;
+            width: 60%;
+            height: 400px;
+        }
+        .container{
+            padding-top: 30px;
+        }
+        .dummy {
+            height: fit-content;
+            padding: 30px 5px 30px 5px;
+            width: 100%;
+            background-color: whitesmoke;
+            border-radius: 20px;
+        }
+
+        .dummy p {
+            color: black;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        .sec {
+            width: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .para p {
+            color: black;
+            font-size: 18px;
+        }
+
+        .para h1 {
+            font-size: 30px;
+        }
+
+        .para {
+            width: 50%;
+        }
+        .image-1{
+            width: 40%;
+        }
+        .image-1 img {
+            height: 250px;
+            width: 400px;
+            border-radius: 20px;
+        }
+
+        .sec-2 {
+            width: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+    
+        .para-2 p {
+            color: black;
+            font-size: 18px;
+        }
+
+        .para-2 h1 {
+            font-size: 30px;
+        }
+
+        .para-2 {
+            width: 40%;
+        }
+        .image-2{
+            width: 50%;
+        }
+        .image-2 img {
+            height: 270px;
+            width: 400px;
+            border-radius: 20px;
+        }
+
+        .sec-3 {
+            width: 100%;
+            margin-bottom: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .para-3 p {
+            color: black;
+            font-size: 18px;
+        }
+
+        .para-3 h1 {
+            font-size: 30px;
+        }
+
+        .para-3 {
+            width: 90%;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: space-evenly;
+        }
+        @media screen and (max-width:768px) {
+            #parrent h2 {
+                font-size: 20px;
+            }
+            *{
+                margin: 0;
+                padding: 0;
+
+            }
+             
+            #parrent p {
+                font-size: 15px;
+            }
+    
+            #parrent button {
+                padding: 10px 15px 10px px;
+            }
+            .child:nth-child(1){
+                width: 70%;
+            }
+            .container{
+                width: 100%;
+                height: fit-content;
+                padding-top: 20px;
+            }
+    
+            .dummy {
+                height: fit-content;
+                width: 100%;
+                background-color: whitesmoke;
+                
+            }
+    
+            .dummy p {
+                color: black;
+                font-size: 17px;
+                text-align: left;
+            }
+    
+            .sec {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;
+                align-items: center;
+                margin-bottom: 30px;
+            }
+            .para h1 {
+                font-size: 25px;
+            }
+    
+            .para {
+                width: 100%;
+                padding: 15px;
+            }
+            .image-1{
+                width: 70%;
+            }
+            .image-1 img {
+                height: 250px;
+                width: 100%;
+                border-radius: 20px;
+            }
+            .sec-2 {
+                width: 100%;
+                display: flex;
+                flex-direction: column-reverse;
+                justify-content: space-evenly;
+                align-items: center;
+                margin-bottom: 30px;
+            }
+            .para-2 p {
+                color: black;
+                font-size: 18px;
+            }
+    
+            .para-2 h1 {
+                font-size: 25px;
+            }
+    
+            .para-2 {
+                width: 100%;
+                padding: 15px;
+            }
+            .image-2{
+                width: 70%;
+            }
+            .image-2 img {
+                height: 270px;
+                width: 100%;
+                border-radius: 20px;
+            }
+    
+            .sec-3 {
+                width: 100%;
+                margin-bottom: 80px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+    
+            .para-3 p {
+                color: black;
+                font-size: 18px;
+            }
+    
+            .para-3 h1 {
+                font-size: 25px;
+            }
+    
+            .para-3 {
+                width: 90%;
+                display: flex;
+                align-items: center;
+                flex-direction: column;
+                justify-content: space-evenly;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">
+           <a href=""><img src="images/logo 100.jpg" alt=""><h3>100 DAY DREAM</h3></a>
+        </div>
+        <div class="toggle">
+            <a href="#"><ion-icon name="menu-outline"></ion-icon></a>
+        </div>
+        <ul class="menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="">About</a></li>
+            <li><a href="/plan">Plans</a></li>
+            <li><a href="/testimonial">Testimonial</a></li>
+            <!-- <li><a href="">Dashboard</a></li> -->
+            <li><a href="/contact">contact</a></li>
+            <li><a href="/register" id="log">Register</a></li>
+        </ul>
+    </nav>
+
+<div class="slide-sec">
+    <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div id="parrent">
+                    <div class="child">
+                        <h2>LET'S GET ALL THE BENIFITS TOGETHER!!</h2>
+                        <p>Welcome to our 100 DAYS DREAM where opportunity meets innovation! Our platform offers a
+                            unique
+                            business model that empowers individuals to achieve financial success while building a
+                            supportive network of
+                            like-minded entrepreneurs. Explore our diverse range of products and services, each
+                            carefully curated to enhance
+                            everyday lives and create lasting value. Whether you're looking to supplement your income or
+                            pursue a full-time
+                            career, our proven system provides the tools, training, and support you need to thrive. Join
+                            us today and unlock
+                            unlimited potential for growth, wealth, and fulfillment!</p>
+                        <button>GET STARTED</button>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div id="parrent">
+                    <div class="child">
+                        <p>This is the perfect place where dreams become reality through our innovative MLM platform!
+                            Our mission is to empower individuals like you to achieve financial freedom and personal
+                            fulfillment.
+                            With our cutting-edge products and lucrative compensation plan, you'll have the opportunity
+                            to build
+                            a thriving business while making a positive impact on people's lives. Join our community of
+                            ambitious
+                            entrepreneurs and embark on a journey of success, support, and abundance. Take the first
+                            step towards
+                            your brighter future with us today!</p>
+                        <button>KNOW MORE</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+</div>
+    <div class="container">
+        <div class="dummy">
+            <p>At 100 DAYS DREAM, we're passionate about empowering individuals to achieve their dreams through our
+                innovative products and unparalleled opportunity. Whether you're looking to supplement your income,
+                build a thriving business, or simply enjoy our high-quality products, you've come to the right place</p>
+        </div>
+    </div> <br>
+
+    <section class="sec">
+        <div class="para">
+            <h1>Why Choose 100 DAYS DREAM ?</h1> 
+            <p><b>Exceptional Products:</b> Our products are crafted with
+                the highest quality standards, backed by science,
+                and designed to enhance your life. <br>
+                <b>Lucrative Opportunity: </b> our thriving community
+                of entrepreneurs and take advantage of our proven
+                business model to create a sustainable income stream. <br>
+                <b>Training and Support:</b> We provide comprehensive
+                training and ongoing support to help you succeed
+                every step of the way. <br>
+                <b>Global Reach:</b> With a presence in [number] countries
+                worldwide, you can build your business locally or
+                expand internationally.
+            </p>
+        </div>
+            <div class="image-1">
+                <img src="../images/home.jpg" alt="">
+            </div>
+        
+    </section>
+    <section class="sec-2">
+        <div class="image-2">
+            <img src="../images/home1.jpg" alt="">
+        </div>
+        <!-- <div class="icon">
+            <i class="fa-regular fa-handshake"></i>
+        </div> -->
+            <div class="para-2">
+            <h1>Join Our Community</h1>
+            <p>Ready to embark on a journey of personal and financial
+                growth? Join our community today and unlock
+                the potential to live life on your own terms.
+                Whether you're a seasoned entrepreneur or new to the world
+                of MLM, we welcome you with open arms.
+                Discover the 100 DAYS DREAM difference
+                Explore our website to learn more about our products,
+                opportunity, and community. Get started today and
+                take the first step towards a brighter future with
+                100 DAYS DREAM.</p>
+        </div>
+    </section>
+    <section class="sec-3">
+        <div class="para-3">
+            <div class="con-1">
+            <h1>Transform Your Life with 100 DAYS DREAM.</h1>
+            <p>At 100 DAYS DREAM, we're more than just a business we're a family, a community, and a movement
+                dedicated to empowering individuals to live their best lives. With a focus on wellness,
+                entrepreneurship,
+                and personal development, we're here to help you unlock your full potential and achieve your dreams.</p>
+            </div>
+            <div class="con-2">
+            <h1>Explore Our Plans</h1>
+            <p>Discover a world of premium products meticulously crafted to enhance every aspect of your life. From
+                health and wellness supplements to cutting-edge beauty essentials and innovative lifestyle solutions,
+                our diverse range of offerings caters to your every need. Experience the difference with 100 DAYS DREAM.
+            </p>
+        </div>
+        <div class="con-3">
+            <h1>Join Our Global Network</h1>
+            <p>Join our thriving community of independent distributors spanning the globe. As a member of 1OO DAYS
+                DREAM, you'll not only have access to top-tier products but also the opportunity to build your own
+                business
+                and create a life of abundance. With our proven system and unwavering support, success is not just a
+                possibility it's a guarantee.</p>
+            </div>
+            <div class="con-4">
+            <h1>Why Partner with 100 DAYS DREAM?</h1>
+            <p>Quality Assurance: Our products undergo rigorous testing and adhere to the highest industry standards to
+                ensure safety, efficacy, and quality.
+                Generous Compensation: Enjoy lucrative commissions, bonuses, and incentives as you grow your business
+                and help others succeed.
+                Training and Mentorship: Gain access to cutting-edge training materials, expert guidance, and ongoing
+                support from seasoned professionals.
+                Community and Camaraderie: Join a diverse and inclusive community of like-minded individuals who
+                share your passion for health, wealth, and personal growth. </p>
+            </div>
+            <div class="con-5">
+            <h1>Connect With Us</h1>
+            <p>Stay connected with [Company Name] on social media, subscribe to our newsletter, or contact one of
+                our representatives for more information. We're here to answer your questions, address your concerns,
+                and support you on your path to greatness. <br><br>
+                Experience the 1OO DAYS DREAM Advantage
+                Explore our website to learn more about our products, opportunity, and mission. Together, we can make
+                a difference and transform lives. Join us and experience the [Company Name] advantage today.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <div class="container-1">
+            <div class="row">
+                <div class="footer-col">
+                    <h4>company</h4>
+                    <ul>
+                        <li><a href="#">100 DAYS DREAM</a></li>
+ 
+                    </ul>
+                 <p style="color: steelblue;">Welcome to 100 days dream ...</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="sample.html">About Us</a></li>
+                        <li><a href="/testimonial">Testinmonial</a></li>
+                        <li><a href="/plan">Plans</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>contact Us</h4>
+                    <ul>
+                        <li><a href="#">+91 9080487373</a></li>
+                        <li><a href="#">mlm@gamil.com</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>follow us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+   </footer>
+ 
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" 
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script>
+        $(function(){
+            $(".toggle").on("click",function(){
+                if($(".menu").hasClass("active")){
+                    $(".menu").removeClass("active");
+                    $(this).find("a").html("<ion-icon name='menu-outline'></ion-icon>");
+                }else{
+                    $(".menu").addClass("active");
+                    $(this).find("a").html("<ion-icon name='close-outline'></ion-icon>");
+                }
+            })
+        })
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

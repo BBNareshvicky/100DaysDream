@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+    <title>Profile</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<style>
+
+body {
+        background-color: #2B384E;
+}
+    
+
+    .form-control:focus {
+        box-shadow: none;
+        border-color:#2B384E
+    }
+
+    .profile-button {
+        background:#2B384E;
+        box-shadow: none;
+        border: none;
+        border-radius: 15px;
+    }
+
+    .profile-button:hover {
+        background: #2B384E
+    }
+
+    .profile-button:focus {
+        background:#2B384E;
+        box-shadow: none
+    }
+
+    .profile-button:active {
+        background:#2B384E;
+        box-shadow: none
+    }
+
+    .back:hover {
+        color:#2B384E;
+        cursor: pointer
+    }
+
+    .labels {
+        font-size: 11px
+    }
+
+    .add-refferal:hover {
+        background:#2B384E;
+        color: #fff;
+        cursor: pointer;
+        border: solid 1px #2B384E
+    }
+
+    .profile-button {
+        transition: all 0.3s ease;
+    }
+
+    .profile-button:hover {
+        background-color: coral; 
+    }
+
+
+
+</style>
+
+
+</head>
+<body>
+   <input type="checkbox" id="menu-toggle">
+    <div class="sidebar">
+        <div class="side-header">
+            <h3>100<span> Days Dream</span></h3>
+        </div>
+        
+        <div class="side-content">
+            <div class="profile">
+                <div class="profile-img bg-img" style="background-image: url(../images/man.png)"></div>
+                <h4>Thalapathy</h4>
+                <small>Actor</small>
+            </div>
+
+            <div class="side-menu">
+                <ul>
+                    <li>
+                       <a href="/dashboard" >
+                            <span class="las la-home"></span>
+                            <small>Dashboard</small>
+                        </a>
+                    </li>
+                    <li>
+                       <a href="/profile" class="active">
+                            <span class="las la-user-alt"></span>
+                            <small>Profile</small>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/report">
+                            <span class="las la-clipboard-list"></span>
+                            <small>Report</small>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/plans">
+                            <span class="las la-signal"></span>
+                            <small>Plans</small>
+                        </a>
+                    </li>
+                   
+                    <li>
+                        <a href="/ticket">
+                            <span  class="las la-ticket-alt"></span>
+                            <small>Raise ticket</small>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        
+        <header>
+            <div class="header-content">
+                <label for="menu-toggle">
+                    <span class="las la-bars"></span>
+                </label>
+                
+                <div class="header-menu">
+                   
+                    
+                    <div class="notify-icon">
+                        <span class="las la-envelope"></span>
+                        <span class="notify">4</span>
+                    </div>
+
+                    <div id="myModal" class="modal">
+                        <div class="modal-content">
+                            <span class="close">&times;</span>
+                            <h2>Messages</h2>
+                            <div id="message-box">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="user">
+                        <div class="bg-img" style="background-image: url(../images/man.png)"></div>
+                        
+                        <span class="las la-power-off"></span>
+                        <a href="/register" class="Logout"><span>Logout</span></a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        
+        <main>
+            
+            <div class="page-header">
+                <h1>Profile</h1>
+                <small>Home / Profile</small>
+            </div>
+            
+            
+
+            <div class="container rounded bg-white mt-5 mb-5">
+                <div class="row">
+                    <div class="col-md-3 border-right">
+                        <div class="d-flex flex-column align-items-center text-center p-3 py-5"><img class="rounded-circle mt-5" width="150px" src="../images/man.png"><span class="font-weight-bold">Thalapathy</span><span class="text-black-50">thalapathy@gmail.com</span><span> </span></div>
+                    </div>
+                    <div class="col-md-5 border-right">
+                        <div class="p-3 py-5">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h4 class="text-right">Profile Settings</h4>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-md-6"><label class="labels">Name</label><input type="text" class="form-control" placeholder="name" value="Thalapathy"></div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-12"><label class="labels">Mobile Number</label><input type="text" class="form-control" placeholder="enter phone number" value="7698754265"></div>
+                                <div class="col-md-12"><label class="labels">Address</label><input type="text" class="form-control" placeholder="enter address " value="No: 6, TR mani st, pammal, chennai"></div>
+                                <div class="col-md-12"><label class="labels">PINCODE</label><input type="text" class="form-control" placeholder="enter PINCODE" value="600075"></div>
+                
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-6"><label class="labels">Country</label><input type="text" class="form-control" placeholder="country" value="India"></div>
+                                <div class="col-md-6"><label class="labels">State/Region</label><input type="text" class="form-control" value="Tamilnadu" placeholder="state"></div>
+                            </div>
+                            <div class="mt-5 text-center"><button class="btn btn-primary profile-button" type="button">Edit Profile</button></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 py-5">
+                            <div class="d-flex justify-content-between align-items-center experience"><span>Reffered User</span><span class="border px-3 p-1 add-refferal"><i class="fa fa-plus"></i>&nbsp;Reffer</span></div><br>
+                     
+                             
+            
+                            <table class="table table-hover">
+                                <tbody>
+                                    <tr class="user-row">
+                                        <td>
+                                            <span class="text-large">Ajith</span> 
+                                            <span class="text-muted">
+                                                <i class="far fa-clock"></i> 
+                                                <b><em>Joined 3 Years ago</em></b>
+                                            </span>
+                                        </td>
+                                        <td class="text-center">
+                                            <img src="../images/man (1).png" alt="Simone90" width="50" height="50" class="rounded-circle"/> 
+                                        </td>
+                                    </tr>
+                                    <tr class="user-row">
+                                        <td>
+                                            <span class="text-large">Shree</span> 
+                                            <span class="text-muted">
+                                                <i class="far fa-clock"></i> 
+                                                <b><em>Joined 2 Years ago</em></b>
+                                            </span>
+                                        </td>
+                                        <td class="text-center">
+                                            <img src="../images/woman.png" alt="User1" width="50" height="50" class="rounded-circle"/> 
+                                        </td>
+                                    </tr>
+                                    <tr class="user-row">
+                                        <td>
+                                            <span class="text-large">Kamal</span> 
+                                            <span class="text-muted">
+                                                <i class="far fa-clock"></i> 
+                                                <b><em>Joined 1 Year ago</em></b>
+                                            </span>
+                                        </td>
+                                        <td class="text-center">
+                                            <img src="../images/man (2).png" alt="User2" width="50" height="50" class="rounded-circle"/> 
+                                        </td>
+                                    </tr>
+                                    <tr class="user-row">
+                                        <td>
+                                            <span class="text-large">Rithish</span> 
+                                            <span class="text-muted">
+                                                <i class="far fa-clock"></i> 
+                                                <b><em>Joined 6 Months ago</em></b>
+                                            </span>
+                                        </td>
+                                        <td class="text-center">
+                                            <img src="../images/man (2).png" alt="User2" width="50" height="50" class="rounded-circle"/> 
+                                        </td>
+                                    </tr>
+                                    <tr class="user-row">
+                                        <td>
+                                            <span class="text-large">Joe</span> 
+                                            <span class="text-muted">
+                                                <i class="far fa-clock"></i> 
+                                                <b><em>Joined 4 Year ago</em></b>
+                                            </span>
+                                        </td>
+                                        <td class="text-center">
+                                            <img src="../images/woman (1).png" alt="User2" width="50" height="50" class="rounded-circle"/> 
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    
+            
+                     
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+            
+        </main>
+        
+    </div>
+
+    <script src="../script/script.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var editProfileButton = document.querySelector(".profile-button");
+        var formInputs = document.querySelectorAll(".form-control");
+
+        editProfileButton.addEventListener("click", function() {
+            if (editProfileButton.textContent === "Edit Profile") {
+                editProfileButton.textContent = "Save Profile";
+                formInputs.forEach(function(input) {
+                    input.removeAttribute("readonly");
+                });
+            } else {
+                editProfileButton.textContent = "Edit Profile";
+                formInputs.forEach(function(input) {
+                    input.setAttribute("readonly", true);
+                });
+            }
+        });
+    });
+</script>
+
+    
+</body>
+</html>

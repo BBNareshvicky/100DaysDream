@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.2.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <link rel="stylesheet" href="../css/testimonial.css" />
+    <link rel="stylesheet" href="../css/navv.css">
+    <title>Testimonials</title>
+  </head>
+  <body>
+
+    <nav>
+      <div class="logo">
+         <a href=""><img src="../images/logo 100.jpg" alt=""><h3>100 DAY DREAM</h3></a>
+      </div>
+      <div class="toggle">
+          <a href="#"><ion-icon name="menu-outline"></ion-icon></a>
+      </div>
+      <ul class="menu">
+          <li><a href="/">Home</a></li>
+          <li><a href="">About</a></li>
+          <li><a href="/plan">Plans</a></li>
+          <li><a href="/testimonial">Testimonial</a></li>
+          <li><a href="/contact">contact</a></li>
+          <li><a href="/register" id="log">Register</a></li>
+      </ul>
+  </nav>
+
+
+    <div class="section__container">
+      <div class="header">
+        <p style="color: white;">TESTIMONIALS</p>
+        <h1 style="color: white;">What our clients say about us.</h1>
+      </div>
+      <div class="testimonials__grid">
+        <div class="card">
+          <span><i class="ri-double-quotes-l"></i></span>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit eum,
+            ipsam quo possimus dolor magni necessitatibus quaerat, excepturi illo expedita magnam.
+          </p>
+          <hr />
+          <img src="../images/pic-1.jpg" alt="user" />
+          <p class="name">Allan Collins</p>
+        </div>
+        <div class="card">
+          <span><i class="ri-double-quotes-l"></i></span>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit eum,
+            ipsam quo possimus dolor magni necessitatibus quaerat, excepturi illo expedita magnam.
+          </p>
+          <hr />
+          <img src="../images/pic-2.jpeg" alt="user" />
+          <p class="name">Clay Washington</p>
+        </div>
+        <div class="card">
+          <span><i class="ri-double-quotes-l"></i></span>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit eum,
+            ipsam quo possimus dolor magni necessitatibus quaerat, excepturi illo expedita magnam.
+          </p>
+          <hr />
+          <img src="../images/pic-3.jpg" alt="user" />
+          <p class="name">Tanya Grant</p>
+        </div>
+      </div>
+      <div class="footer">
+        <h4 style="color: white;">No two homes are alike!</h4>
+        <p style="color: white;">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit eum,
+          ipsam quo possimus dolor magni necessitatibus quaerat, excepturi illo expedita magnam.
+        </p>
+        <button>GET A QUOTE</button>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" 
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script>
+        $(function(){
+            $(".toggle").on("click",function(){
+                if($(".menu").hasClass("active")){
+                    $(".menu").removeClass("active");
+                    $(this).find("a").html("<ion-icon name='menu-outline'></ion-icon>");
+                }else{
+                    $(".menu").addClass("active");
+                    $(this).find("a").html("<ion-icon name='close-outline'></ion-icon>");
+                }
+            })
+        })
+    </script>
+    
+  </body>
+</html>
